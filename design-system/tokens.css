@@ -1,0 +1,169 @@
+/*
+ * CLOSETRIA DESIGN TOKENS: the only file to edit when changing the look.
+ *
+ * Every colour, size, radius, shadow and glass setting in the app comes from
+ * here. light-dark(a, b) means "a in light mode, b in dark mode".
+ * [data-theme] is listed too, so one section can have its own light or dark look.
+ * theme.css turns these into Tailwind classes; components only use those.
+ */
+
+:root,
+[data-theme] {
+  /* ---- Brand: change this one line to recolour the whole app ---- */
+  --brand: #4abeff;
+
+  /* Derived from --brand. Text on a brand fill flips between dark and light
+     by itself, and brand text is darkened until it is readable on white. */
+  --on-brand: oklch(from var(--brand) clamp(0.25, (0.68 - l) * 1000, 0.99) 0.04 h);
+  --brand-text: light-dark(
+    oklch(from var(--brand) 0.49 0.115 h),
+    oklch(from var(--brand) 0.83 0.1 h)
+  );
+  --brand-soft: light-dark(
+    oklch(from var(--brand) 0.95 0.03 h),
+    oklch(from var(--brand) 0.32 0.05 h)
+  );
+
+  /* Sign-in showcase: a deep backdrop with two soft lights */
+  --stage: light-dark(
+    oklch(from var(--brand) 0.95 0.025 calc(h + 10)),
+    oklch(from var(--brand) 0.19 0.04 calc(h + 22))
+  );
+  --stage-light: light-dark(
+    oklch(from var(--brand) 0.85 0.08 h),
+    oklch(from var(--brand) 0.36 0.085 calc(h + 16))
+  );
+  --stage-warmth: light-dark(rgb(255 135 51 / 0.14), rgb(255 135 51 / 0.1));
+
+  /* Colours of the outfit named in the showcase */
+  --look-navy: #2e3a59;
+  --look-terracotta: #b0644c;
+  --look-sand: #dcb893;
+
+  /* ---- Accent: use sparingly, for one highlight per screen ---- */
+  --accent: #ff8733;
+  --on-accent: #1d1d1f;
+  --cream: light-dark(#f5ebdc, #3a3329);
+
+  /* ---- Neutrals ---- */
+  --canvas: light-dark(#f5f5f7, #111113);
+  --surface: light-dark(#ffffff, #1d1d1f);
+  --ink: light-dark(#1d1d1f, #f5f5f7);
+  --ink-muted: light-dark(#66666b, #a1a1a6);
+  --line: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.14));
+  --control-line: light-dark(#86868b, #7c7c81);
+  --fill: light-dark(rgb(118 118 128 / 0.14), rgb(118 118 128 / 0.32));
+  --knob: #ffffff;
+  --segment: light-dark(#ffffff, #636366);
+
+  /* ---- Status ---- */
+  --success: light-dark(#1a6b2e, #30d158);
+  --danger: light-dark(#b80010, #ff7a73);
+
+  /* ---- Clothing colours people can pick: one per colour in lib/onboarding.ts ---- */
+  --shade-ivory: #f3ebdd;
+  --shade-black: #1c1c1e;
+  --shade-brown: #7b5138;
+  --shade-blue: #2f66b8;
+  --shade-sage: #a3b496;
+  --shade-pink: #f2a9bd;
+  --shade-lilac: #bda9dd;
+  --shade-red: #c5283a;
+  --shade-gray: #9a9ba1;
+
+  /* ---- Glass ---- */
+  --glass-blur: 20px;
+  --glass-saturation: 180%;
+  --glass-tint: light-dark(rgb(255 255 255 / 0.62), rgb(38 38 42 / 0.68));
+  --glass-brand-opacity: 86%;
+  --glass-shine: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.28));
+  --glass-glow: light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.07));
+  --glass-edge: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.12));
+
+  /* Dims a photo around the piece being marked */
+  --scrim: rgb(0 0 0 / 0.38);
+
+  /* ---- Shadows ---- */
+  --shadow-color-soft: light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.4));
+  --shadow-color-deep: light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.55));
+  --elevation-low: 0 1px 2px var(--shadow-color-soft), 0 2px 8px var(--shadow-color-soft);
+  --elevation-high: 0 2px 6px var(--shadow-color-soft), 0 16px 40px var(--shadow-color-deep);
+
+  /* ---- Type: one bold sans, with handwriting for a few accents ---- */
+  --type-family: var(--font-jakarta), system-ui, sans-serif;
+  --type-family-hand: var(--font-caveat), cursive;
+  --type-family-mono: ui-monospace, "SF Mono", var(--font-geist-mono), monospace;
+
+  --type-family-logo: var(--font-playfair), "Times New Roman", serif;
+
+  /* Headings: heavy and tightly spaced */
+  --type-weight-display: 800;
+  --type-weight-title: 700;
+  --type-tracking-display: -0.05em;
+  --type-tracking-title: -0.035em;
+
+  /* Apple text styles (1rem = 16px) */
+  --type-display: clamp(2.5rem, 1.7rem + 3.2vw, 4rem);
+  --type-headline: clamp(2.25rem, 1.9rem + 1vw, 2.75rem); /* 36 to 44 */
+  --type-large-title: 2.125rem; /* 34 */
+  --type-title-1: 1.75rem; /* 28 */
+  --type-title-2: 1.375rem; /* 22 */
+  --type-title-3: 1.25rem; /* 20 */
+  --type-body: 1.0625rem; /* 17 */
+  --type-callout: 1rem; /* 16 */
+  --type-subhead: 0.9375rem; /* 15 */
+  --type-footnote: 0.8125rem; /* 13 */
+  --type-caption: 0.75rem; /* 12 */
+
+  /* ---- Spacing: p-4 is 4 x this unit, so 16px ---- */
+  --space-unit: 0.25rem;
+
+  /* ---- Control heights: medium is Apple's 44px touch target ---- */
+  --control-small: 2.25rem;
+  --control-medium: 2.75rem;
+  --control-large: 3.25rem;
+
+  /* ---- Corners ---- */
+  --corner-small: 0.5rem;
+  --corner-medium: 0.75rem;
+  --corner-large: 1.125rem;
+  --corner-xlarge: 1.75rem;
+  --corner-button: var(--corner-medium);
+
+  /* ---- Motion ---- */
+  --motion-duration: 220ms;
+  --motion-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --press-scale: 0.97;
+  --motion-arrive: 900ms; /* photos sliding in */
+  --motion-turn: 2.4s; /* how long the spotlight stays on each look */
+}
+
+/* ---- Accessibility: follow the person's system settings ---- */
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-theme] {
+    --glass-blur: 0px;
+    --glass-tint: var(--surface);
+    --glass-brand-opacity: 100%;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root,
+  [data-theme] {
+    --glass-tint: var(--surface);
+    --glass-brand-opacity: 100%;
+    --glass-edge: var(--ink);
+    --line: var(--ink);
+    --control-line: var(--ink);
+    --ink-muted: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-theme] {
+    --motion-duration: 0ms;
+    --press-scale: 1;
+  }
+}

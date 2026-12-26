@@ -1,0 +1,284 @@
+/*
+ * Wiring: exposes tokens.css as Tailwind classes. Change values in tokens.css;
+ * edit this file only to add a new token or material.
+ *
+ * The "initial" lines remove Tailwind's stock palette, type, radii and shadows,
+ * so classes such as bg-blue-500 or text-sm do nothing and the design system
+ * is the only source of style.
+ */
+
+@theme inline {
+  --color-*: initial;
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-brand-text: var(--brand-text);
+  --color-brand-soft: var(--brand-soft);
+  --color-look-navy: var(--look-navy);
+  --color-look-terracotta: var(--look-terracotta);
+  --color-look-sand: var(--look-sand);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-cream: var(--cream);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-control-line: var(--control-line);
+  --color-fill: var(--fill);
+  --color-knob: var(--knob);
+  --color-segment: var(--segment);
+  --color-scrim: var(--scrim);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  --font-*: initial;
+  --font-sans: var(--type-family);
+  --font-mono: var(--type-family-mono);
+  --font-hand: var(--type-family-hand);
+  --font-logo: var(--type-family-logo);
+
+  --text-*: initial;
+  --text-display: var(--type-display);
+  --text-display--line-height: 1.07;
+  --text-display--letter-spacing: var(--type-tracking-display);
+  --text-display--font-weight: var(--type-weight-display);
+  --text-headline: var(--type-headline);
+  --text-headline--line-height: 1.12;
+  --text-headline--letter-spacing: var(--type-tracking-display);
+  --text-headline--font-weight: var(--type-weight-display);
+  --text-large-title: var(--type-large-title);
+  --text-large-title--line-height: 1.2;
+  --text-large-title--letter-spacing: var(--type-tracking-title);
+  --text-large-title--font-weight: var(--type-weight-title);
+  --text-title-1: var(--type-title-1);
+  --text-title-1--line-height: 1.21;
+  --text-title-1--letter-spacing: var(--type-tracking-title);
+  --text-title-1--font-weight: var(--type-weight-title);
+  --text-title-2: var(--type-title-2);
+  --text-title-2--line-height: 1.27;
+  --text-title-2--letter-spacing: var(--type-tracking-title);
+  --text-title-2--font-weight: var(--type-weight-title);
+  --text-title-3: var(--type-title-3);
+  --text-title-3--line-height: 1.3;
+  --text-title-3--letter-spacing: var(--type-tracking-title);
+  --text-title-3--font-weight: var(--type-weight-title);
+  --text-body: var(--type-body);
+  --text-body--line-height: 1.47;
+  --text-callout: var(--type-callout);
+  --text-callout--line-height: 1.4;
+  --text-subhead: var(--type-subhead);
+  --text-subhead--line-height: 1.4;
+  --text-footnote: var(--type-footnote);
+  --text-footnote--line-height: 1.4;
+  --text-caption: var(--type-caption);
+  --text-caption--line-height: 1.34;
+
+  --spacing: var(--space-unit);
+  --spacing-control-sm: var(--control-small);
+  --spacing-control-md: var(--control-medium);
+  --spacing-control-lg: var(--control-large);
+
+  --radius-*: initial;
+  --radius-sm: var(--corner-small);
+  --radius-md: var(--corner-medium);
+  --radius-lg: var(--corner-large);
+  --radius-xl: var(--corner-xlarge);
+  --radius-button: var(--corner-button);
+
+  --shadow-*: initial;
+  --shadow-low: var(--elevation-low);
+  --shadow-high: var(--elevation-high);
+
+  --default-transition-duration: var(--motion-duration);
+  --default-transition-timing-function: var(--motion-ease);
+}
+
+/* ---- Materials ---- */
+
+/* Clear glass: blurs what is behind it, with a lit top edge. */
+@utility glass {
+  background-color: var(--glass-tint);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  box-shadow:
+    inset 0 1px 0 var(--glass-shine),
+    inset 0 -8px 16px -8px var(--glass-glow),
+    inset 0 0 0 1px var(--glass-edge),
+    var(--elevation-low);
+}
+
+/* The same glass, tinted with the brand colour. */
+@utility glass-brand {
+  background-color: color-mix(in srgb, var(--brand) var(--glass-brand-opacity), transparent);
+  background-image: linear-gradient(rgb(255 255 255 / 0.32), rgb(255 255 255 / 0) 55%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    inset 0 -8px 14px -8px rgb(255 255 255 / 0.55),
+    inset 0 0 0 1px color-mix(in srgb, var(--on-brand) 14%, transparent),
+    var(--elevation-low);
+}
+
+/* A round colour sample, lit from the top. The colour is set by Choice. */
+@utility swatch {
+  background-image: linear-gradient(rgb(255 255 255 / 0.22), rgb(0 0 0 / 0.1));
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    var(--elevation-low);
+}
+
+/* Backdrop for the sign-in showcase: light behind the photos, warmth below. */
+@utility stage {
+  background-color: var(--stage);
+  background-image:
+    radial-gradient(75% 55% at 50% 36%, var(--stage-light), transparent),
+    radial-gradient(60% 45% at 100% 100%, var(--stage-warmth), transparent);
+}
+
+/* Shared hover, press, focus and disabled behaviour. */
+@utility pressable {
+  cursor: pointer;
+  transition-property: scale, filter, background-color;
+  transition-duration: var(--motion-duration);
+  transition-timing-function: var(--motion-ease);
+  @media (hover: hover) {
+    &:hover {
+      filter: brightness(1.05);
+    }
+  }
+  &:active {
+    scale: var(--press-scale);
+    filter: brightness(0.95);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+    scale: none;
+    filter: none;
+  }
+}
+
+/* ---- Animation: none of it plays for people who ask for reduced motion ---- */
+
+/* Slides in once. Set --order to 0, 1, 2… to stagger. */
+@utility arrive {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: arrive var(--motion-arrive) var(--motion-ease) both;
+    animation-delay: calc(var(--order, 0) * 90ms);
+  }
+}
+
+/* A spotlight that moves through three looks, one at a time, in a loop. Set
+   --turn to the look's place, 0 to 2, on the look or anything around it.
+   spotlit shows something during its turn; unlit shows it the rest of the time.
+   spotlit-line draws an outline as the light arrives; it needs pathLength="1",
+   and --step (0, 1, 2…) makes the outlines follow each other. */
+@utility spotlit {
+  opacity: 0;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: spotlit calc(3 * var(--motion-turn)) ease-in-out infinite both;
+    animation-delay: calc(var(--motion-arrive) * 1.5 + var(--turn) * var(--motion-turn));
+  }
+}
+@utility unlit {
+  opacity: 0;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: unlit calc(3 * var(--motion-turn)) ease-in-out infinite both;
+    animation-delay: calc(var(--motion-arrive) * 1.5 + var(--turn) * var(--motion-turn));
+  }
+}
+@utility spotlit-line {
+  stroke-dasharray: 1;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: spotlit-line calc(3 * var(--motion-turn)) ease-in-out infinite both;
+    animation-delay: calc(
+      var(--motion-arrive) * 1.5 + var(--turn) * var(--motion-turn) + var(--step, 0) * 140ms
+    );
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 1.75rem;
+  }
+}
+
+/* The end of one turn overlaps the start of the next, so the light glides. */
+@keyframes spotlit {
+  0% {
+    opacity: 0;
+  }
+  6%,
+  31% {
+    opacity: 1;
+  }
+  38%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes unlit {
+  0% {
+    opacity: 1;
+  }
+  6%,
+  31% {
+    opacity: 0;
+  }
+  38%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Resets while hidden, ready for the next round. */
+@keyframes spotlit-line {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  13%,
+  45% {
+    stroke-dashoffset: 0;
+  }
+  46%,
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* ---- Base ---- */
+
+@layer base {
+  /* Follows the system. Set data-theme="light" or "dark" to force it, on <html>
+     or on one section (give a section text-ink as well). */
+  :root {
+    color-scheme: light dark;
+  }
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--type-family);
+    font-size: var(--type-body);
+    line-height: 1.47;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--brand-text);
+    outline-offset: 2px;
+  }
+}
